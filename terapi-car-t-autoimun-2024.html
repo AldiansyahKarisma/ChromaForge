@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terapi Sel T CAR CD19 untuk Penyakit Autoimun Berat (NEJM, 2024)</title>
+  <meta name="description" content="Studi Müller et al. (2024) di NEJM menunjukkan satu infus sel T CAR CD19 menghasilkan remisi bebas obat imunosupresan pada 15 pasien SLE, IIM, dan SSc berat." />
+  <meta name="category" content="Kesehatan & Terapi Gen" />
+  <meta name="date" content="2026-12-10" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --slate-dark: #0f172a;
+      --slate-mid: #1e293b;
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #e0f2fe;
+      --teal: #0d9488;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      padding-bottom: 3rem;
+    }
+
+    /* Sticky Clinical Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      color: var(--slate-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.6rem 1.25rem 0;
+    }
+
+    /* Hero 2 Kolom dengan Panel Hasil Klinis Gelap */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.35rem;
+      margin-bottom: 1.6rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge-clinical {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-main h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.12rem);
+      line-height: 1.24;
+      color: var(--slate-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .citation-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--slate-mid);
+    }
+
+    .citation-card p { margin-bottom: 0.6rem; }
+
+    .btn-copy {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.88rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: var(--blue-dark); }
+
+    /* Dark Clinical Outcome Panel */
+    .hero-dark-panel {
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .dark-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .dark-head span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .kpi-dark-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .kpi-dark-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+
+    .kpi-dark-val {
+      display: block;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.15;
+    }
+
+    .kpi-dark-item:nth-child(2) .kpi-dark-val { color: #2dd4bf; }
+    .kpi-dark-item:nth-child(3) .kpi-dark-val { color: #a5b4fc; }
+    .kpi-dark-item:nth-child(4) .kpi-dark-val { color: #4ade80; }
+
+    .kpi-dark-lbl {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .dark-foot {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin-bottom: 1.55rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.38rem;
+      color: var(--slate-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Bento Grid Data Medis */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+
+    .bento-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      font-size: 0.89rem;
+    }
+
+    .bento-box.span-2 { grid-column: span 2; }
+    @media (max-width: 780px) { .bento-box.span-2 { grid-column: span 1; } }
+
+    .bento-box h3 {
+      font-size: 0.98rem;
+      color: var(--blue-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .bento-box ul {
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .bento-box li + li { margin-top: 0.38rem; }
+
+    /* Interactive Clinical Lab */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.38fr 0.92fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    .canvas-shell {
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #1e293b;
+    }
+
+    .canvas-head {
+      background: #1e293b;
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    canvas#immuneCanvas {
+      width: 100%;
+      height: 335px;
+      display: block;
+    }
+
+    .control-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .disease-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.42rem;
+    }
+
+    .dis-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.3rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--slate-mid);
+      cursor: pointer;
+    }
+
+    .dis-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.65rem;
+    }
+
+    .metric-card span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .metric-card strong {
+      font-size: 1.04rem;
+      color: var(--blue-dark);
+    }
+
+    .chart-box {
+      margin-top: 1.3rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-box h3 {
+      font-size: 0.95rem;
+      color: var(--slate-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .cohort-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .cohort-table th, .cohort-table td {
+      text-align: left;
+      padding: 0.62rem 0.72rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cohort-table th {
+      background: #e2e8f0;
+      color: var(--slate-dark);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Practical */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .sum-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .sum-box h3 {
+      font-size: 1.02rem;
+      color: var(--blue-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .sum-box ul {
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .sum-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .score-badge {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #7dd3fc;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: #f8fafc;
+      color: var(--slate-dark);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .q-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 0.65rem;
+      color: var(--slate-dark);
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--slate-dark);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--blue); background: #f0f9ff; }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+    .q-opt.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.62rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+    }
+
+    .q-exp.is-correct { background: #ecfdf5; color: #065f46; border-left: 3px solid #10b981; }
+    .q-exp.is-wrong { background: #fef2f2; color: #991b1b; border-left: 3px solid #ef4444; }
+
+    footer {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot"></span> &larr; Katalog BioSci Brief
+      </a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#simulasi">Simulasi Imun</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero-grid">
+      <div class="hero-main">
+        <span class="badge-clinical">Clinical Dashboard &bull; Imunoterapi Sel CAR-T</span>
+        <h1>Terapi Sel T CAR CD19 Memicu Remisi Bebas Obat pada 15 Pasien Penyakit Autoimun Berat</h1>
+        <p class="hero-desc">Seri kasus dengan pemantauan median 15 bulan di <em>New England Journal of Medicine</em> membuktikan satu infus sel T CAR CD19 menyapu bersih sel B autoreaktif dan mereset sistem imun pasien lupus (SLE), miositis (IIM), serta sklerosis sistemik (SSc).</p>
+        <div class="citation-card">
+          <p id="citation-text">Müller, F., Taubmann, J., Bucci, L., Wilhelm, A., Bergmann, C., Völkl, S., Aigner, M., Rothe, T., Minopoulou, I., Tur, C., Knitza, J., Kharboutli, S., Kretschmann, S., Vasova, I., Spoerl, S., Reimann, H., Munoz, L., Gerlach, R.G., Schäfer, S., Grieshaber-Bouyer, R., Korganow, A.-S., Farge-Bancel, D., Mougiakakos, D., Bozec, A., Winkler, T., Krönke, G., Mackensen, A. &amp; Schett, G. (2024) 'CD19 CAR T-Cell Therapy in Autoimmune Disease — A Case Series with Follow-up', New England Journal of Medicine, 390(8), pp. 687–700. https://doi.org/10.1056/NEJMoa2308917</p>
+          <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+        </div>
+      </div>
+
+      <aside class="hero-dark-panel" aria-label="Ringkasan Hasil Klinis">
+        <div>
+          <div class="dark-head">
+            <span>Clinical Outcome Summary</span>
+            <span>NEJM &bull; Median 15 Bulan</span>
+          </div>
+          <div class="kpi-dark-grid">
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">15 / 15</span>
+              <span class="kpi-dark-lbl">Pasien berhenti total dari imunosupresan</span>
+            </div>
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">~112 hr</span>
+              <span class="kpi-dark-lbl">Rata-rata pemulihan sel B naif sehat</span>
+            </div>
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">0</span>
+              <span class="kpi-dark-lbl">Kasus CRS derajat tinggi (&ge;3)</span>
+            </div>
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">15 bln</span>
+              <span class="kpi-dark-lbl">Median pemantauan tanpa kambuh</span>
+            </div>
+          </div>
+        </div>
+        <div class="dark-foot">
+          Mekanisme Kunci: Deplesi mendalam sel B CD19+ di darah dan jaringan &rarr; rekonstitusi sel B naif baru tanpa autoantibodi patogenik.
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Desain Studi &amp; Data Medis</div>
+      <h2>Latar Belakang &amp; Metode Penelitian</h2>
+      <div class="bento-grid">
+        <div class="bento-box span-2">
+          <h3>Masalah Klinis: Autoimun Berat yang Kebal Obat</h3>
+          <p style="color:var(--muted);">Pada penyakit autoimun seperti lupus (SLE), miositis (IIM), dan sklerosis sistemik (SSc), sel B yang menyimpang menghasilkan autoantibodi yang menyerang jaringan tubuh sendiri. Antibodi monoklonal standar sering kali gagal membersihkan sel B autoreaktif yang bersembunyi di dalam jaringan, sehingga pasien terus membutuhkan obat imunosupresan jangka panjang.</p>
+        </div>
+        <div class="bento-box">
+          <h3>Kohort Pasien (n = 15)</h3>
+          <ul>
+            <li><strong>8 pasien</strong> SLE berat refrakter.</li>
+            <li><strong>3 pasien</strong> IIM (miositis).</li>
+            <li><strong>4 pasien</strong> SSc (sklerosis sistemik).</li>
+          </ul>
+        </div>
+        <div class="bento-box">
+          <h3>Protokol Infus CAR-T</h3>
+          <p style="color:var(--muted);">Limfodeplesi dengan fludarabin + siklofosfamid, dilanjutkan satu infus sel T CAR CD19 autologus ($1 \times 10^6$ sel/kg berat badan).</p>
+        </div>
+        <div class="bento-box span-2">
+          <h3>Profil Keamanan Utama</h3>
+          <ul>
+            <li>Sindrom pelepasan sitokin (CRS) derajat 1 pada <strong>10 pasien</strong> dan derajat 2 pada <strong>1 pasien</strong>; <strong>nol</strong> kasus derajat 3 atau 4.</li>
+            <li>Neurotoksisitas (ICANS) derajat 1 pada <strong>1 pasien</strong> dan 1 kasus pneumonia yang tertangani dengan rawat inap.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="simulasi">
+      <div class="sec-kicker">Bagian 02 &bull; Simulasi Imunologi Klinis</div>
+      <h2>Simulator "Immune Reset": Eliminasi Sel B Autoreaktif &amp; Pemulihan Sel B Naif</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1rem;">Pilih kohort penyakit dan geser lini masa pemantauan (0 hingga 15 bulan pasca-infus) untuk melihat ekspansi sel T CAR CD19, pembersihan sel B autoreaktif, serta kembalinya sel B naif yang sehat di sekitar hari ke-112 (~4 bulan).</p>
+
+      <div class="sim-layout">
+        <div class="canvas-shell">
+          <div class="canvas-head">
+            <span id="sim-header-label">LIVE VIEW: KOHORT SLE (n = 8) &bull; BULAN KE-4</span>
+            <span id="sim-status-tag">REKONSTITUSI SEL B NAIF</span>
+          </div>
+          <canvas id="immuneCanvas" width="600" height="335"></canvas>
+        </div>
+
+        <div class="control-panel">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--slate-dark); text-transform:uppercase; margin-bottom:0.45rem;">Pilih Kelompok Penyakit</div>
+            <div class="disease-pills">
+              <button class="dis-btn active" type="button" data-dis="sle">SLE (n=8)</button>
+              <button class="dis-btn" type="button" data-dis="iim">IIM (n=3)</button>
+              <button class="dis-btn" type="button" data-dis="ssc">SSc (n=4)</button>
+            </div>
+          </div>
+
+          <div class="slider-item">
+            <label for="monthSlider">
+              <span>Waktu Pasca-Infus CAR-T</span>
+              <span id="monthVal">Bulan ke-4 (~120 hari)</span>
+            </label>
+            <input type="range" id="monthSlider" min="0" max="15" step="1" value="4" />
+          </div>
+
+          <div class="metric-pair">
+            <div class="metric-card">
+              <span>Status Imunosupresan</span>
+              <strong id="outDrug">Dihentikan (0)</strong>
+            </div>
+            <div class="metric-card">
+              <span>Indikator Klinis</span>
+              <strong id="outClin">Remisi DORIS</strong>
+            </div>
+          </div>
+
+          <div class="metric-card" style="background:#f0f9ff; border-color:#bae6fd;">
+            <span>Fase Imunologis</span>
+            <p id="clinNote" style="font-size:0.8rem; color:var(--slate-mid); margin-top:0.2rem;">Sekitar hari ke-112 (bulan ke-4), sel B baru mulai muncul kembali dari sumsum tulang sebagai sel B naif sehat tanpa memicu kekambuhan SLE.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>Ringkasan Luaran Klinis per Penyakit (Müller et al., 2024)</h3>
+        <table class="cohort-table">
+          <thead>
+            <tr>
+              <th>Penyakit Autoimun</th>
+              <th>Jumlah Pasien</th>
+              <th>Luaran Klinis Utama</th>
+              <th>Bebas Imunosupresan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lupus Eritematosus Sistemik (SLE)</strong></td>
+              <td>8 pasien</td>
+              <td>8/8 (100%) mencapai remisi DORIS</td>
+              <td>8/8 (100%)</td>
+            </tr>
+            <tr>
+              <td><strong>Miositis Inflamasi Idiopatik (IIM)</strong></td>
+              <td>3 pasien</td>
+              <td>3/3 (100%) respons klinis mayor ACR–EULAR &amp; CK normal</td>
+              <td>3/3 (100%)</td>
+            </tr>
+            <tr>
+              <td><strong>Sklerosis Sistemik (SSc)</strong></td>
+              <td>4 pasien</td>
+              <td>4/4 (100%) penurunan skor aktivitas EUSTAR</td>
+              <td>4/4 (100%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Klinis</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="sum-box">
+          <h3>Kesimpulan Penelitian</h3>
+          <p style="color:var(--muted);">Satu infus terapi sel T CAR CD19 autologus efektif menyingkirkan sel B autoreaktif dan memicu pemulihan populasi sel B naif yang sehat. Seluruh 15 pasien SLE, IIM, dan SSc berat mampu menghentikan seluruh obat imunosupresan tanpa kambuh selama median pemantauan 15 bulan.</p>
+        </div>
+        <div class="sum-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Terapi Sekali Pemberian:</strong> Membuka jalan remisi jangka panjang tanpa ketergantungan steroid atau imunosupresan harian.</li>
+            <li><strong>Reset Imun Mendalam:</strong> Menjangkau sel B patogenik di dalam jaringan yang tidak terjangkau antibodi konvensional.</li>
+            <li><strong>Fondasi Uji Klinis Lanjut:</strong> Menjadi dasar uji terkontrol berskala lebih besar untuk penyakit autoimun berat yang diperantarai sel B.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-badge" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Clinical Dashboard &bull; Sumber: Müller et al., New England Journal of Medicine (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Simulasi Canvas Imunologi: Sel T CAR CD19 -> Deplesi Sel B Autoreaktif -> Rekonstitusi Sel B Naif
+    const canvas = document.getElementById("immuneCanvas");
+    const ctx = canvas.getContext("2d");
+    const disBtns = document.querySelectorAll(".dis-btn");
+    const monthSlider = document.getElementById("monthSlider");
+    const monthVal = document.getElementById("monthVal");
+    const outDrug = document.getElementById("outDrug");
+    const outClin = document.getElementById("outClin");
+    const clinNote = document.getElementById("clinNote");
+    const simHeaderLabel = document.getElementById("sim-header-label");
+    const simStatusTag = document.getElementById("sim-status-tag");
+
+    const DIS_META = {
+      sle: { name: "SLE (n = 8)", clinOk: "Remisi DORIS", marker: "Autoantibodi anti-dsDNA" },
+      iim: { name: "IIM (n = 3)", clinOk: "Respons Mayor & CK Normal", marker: "Inflamasi Otot / CK" },
+      ssc: { name: "SSc (n = 4)", clinOk: "Skor EUSTAR Turun", marker: "Fibrosis & Aktivitas EUSTAR" }
+    };
+
+    let curDis = "sle";
+    let tick = 0;
+
+    // 32 partikel sel imun yang bergerak bebas di ruang sirkulasi & jaringan
+    const cells = [];
+    for (let i = 0; i < 32; i++) {
+      cells.push({
+        x: 42 + Math.random() * 516,
+        y: 62 + Math.random() * 145,
+        vx: (Math.random() - 0.5) * 1.1,
+        vy: (Math.random() - 0.5) * 1.1
+      });
+    }
+
+    function updateClinicalUI() {
+      const m = Number(monthSlider.value);
+      const info = DIS_META[curDis];
+      monthVal.textContent = m === 0 ? "Bulan ke-0 (Baseline)" : "Bulan ke-" + m + " (~" + (m * 30) + " hari)";
+      simHeaderLabel.textContent = "LIVE VIEW: KOHORT " + info.name + " • BULAN KE-" + m;
+
+      if (m === 0) {
+        outDrug.textContent = "Imunosupresan Tinggi";
+        outClin.textContent = "Penyakit Aktif Berat";
+        simStatusTag.textContent = "SEL B AUTOREAKTIF AKTIF";
+        simStatusTag.style.color = "#f87171";
+        clinNote.textContent = "Sebelum infus CAR-T: sel B autoreaktif (merah) memicu " + info.marker + " tinggi meskipun pasien mengonsumsi berbagai obat imunosupresan.";
+      } else if (m <= 3) {
+        outDrug.textContent = "Dihentikan (0)";
+        outClin.textContent = "Perbaikan Cepat";
+        simStatusTag.textContent = "DEPLESI MENDALAM CD19+";
+        simStatusTag.style.color = "#38bdf8";
+        clinNote.textContent = "Fase ekspansi sel T CAR CD19 (biru): sel B autoreaktif disapu bersih dari darah dan jaringan; obat imunosupresan dihentikan.";
+      } else {
+        outDrug.textContent = "Bebas Obat (0)";
+        outClin.textContent = info.clinOk;
+        simStatusTag.textContent = "REKONSTITUSI SEL B NAIF";
+        simStatusTag.style.color = "#4ade80";
+        clinNote.textContent = "Pasca hari ke-112 (~bulan ke-4): sel B baru muncul kembali sebagai sel B naif sehat (hijau) tanpa kambuhnya " + info.marker + ".";
+      }
+    }
+
+    disBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        disBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curDis = btn.dataset.dis;
+        updateClinicalUI();
+      });
+    });
+
+    monthSlider.addEventListener("input", updateClinicalUI);
+
+    function drawImmuneSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const m = Number(monthSlider.value);
+      tick += 0.04;
+
+      // Latar gelap klinis
+      ctx.fillStyle = "#0b1220";
+      ctx.fillRect(0, 0, w, h);
+
+      // Zona atas: Kompartemen Darah & Jaringan Limfoid
+      ctx.fillStyle = "#131f36";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(18, 16, w - 36, 206);
+      ctx.strokeRect(18, 16, w - 36, 206);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 11px -apple-system, sans-serif";
+      ctx.fillText("SIRKULASI DARAH & JARINGAN LIMFOID (POPULASI SEL IMUN)", 30, 36);
+
+      // Komposisi sel berdasarkan bulan (0..15)
+      let autoBCount = 0;
+      let carTCount = 0;
+      let naiveBCount = 0;
+
+      if (m === 0) {
+        autoBCount = 24;
+        carTCount = 0;
+        naiveBCount = 4;
+      } else if (m === 1) {
+        autoBCount = 4;
+        carTCount = 20;
+        naiveBCount = 0;
+      } else if (m <= 3) {
+        autoBCount = 0;
+        carTCount = 14 - (m - 1) * 4;
+        naiveBCount = m === 3 ? 4 : 0;
+      } else {
+        autoBCount = 0;
+        carTCount = Math.max(1, 5 - Math.floor((m - 3) / 3));
+        naiveBCount = Math.min(24, 8 + (m - 4) * 2);
+      }
+
+      cells.forEach(function (c, idx) {
+        c.x += c.vx;
+        c.y += c.vy;
+        if (c.x < 34 || c.x > w - 34) c.vx *= -1;
+        if (c.y < 52 || c.y > 206) c.vy *= -1;
+
+        let type = "none";
+        if (idx < autoBCount) type = "autoB";
+        else if (idx < autoBCount + carTCount) type = "carT";
+        else if (idx < autoBCount + carTCount + naiveBCount) type = "naiveB";
+
+        if (type === "none") return;
+
+        if (type === "autoB") {
+          ctx.fillStyle = "rgba(248, 113, 113, 0.25)";
+          ctx.strokeStyle = "#f87171";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (type === "carT") {
+          ctx.fillStyle = "rgba(56, 189, 248, 0.3)";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, 10 + Math.sin(tick * 2 + idx) * 1.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          // Reseptor CAR-CD19 kecil di permukaan
+          ctx.fillStyle = "#e0f2fe";
+          ctx.fillRect(c.x - 2, c.y - 13, 4, 4);
+        } else {
+          ctx.fillStyle = "rgba(52, 211, 153, 0.24)";
+          ctx.strokeStyle = "#34d399";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      });
+
+      // Zona bawah: Grafik Garis Lini Masa 0-15 Bulan (Aktivitas Penyakit vs Sel B Naif)
+      ctx.fillStyle = "#111b2e";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(18, 232, w - 36, 88);
+      ctx.strokeRect(18, 232, w - 36, 88);
+
+      const gx0 = 36;
+      const gx1 = w - 36;
+      const gyBase = 304;
+      const gyTop = 250;
+
+      // Kurva 1: Aktivitas Penyakit / Autoantibodi (merah, turun tajam bulan 0 -> 3)
+      ctx.strokeStyle = "#f87171";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let t = 0; t <= 15; t++) {
+        const px = gx0 + (t / 15) * (gx1 - gx0);
+        const val = t === 0 ? 0.95 : Math.max(0.06, 0.95 * Math.exp(-t * 0.72));
+        const py = gyBase - val * (gyBase - gyTop);
+        if (t === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Kurva 2: Rekonstitusi Sel B Naif Sehat (hijau, mulai naik bulan 3-4)
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let t = 0; t <= 15; t++) {
+        const px = gx0 + (t / 15) * (gx1 - gx0);
+        const val = t < 3 ? 0.03 : Math.min(0.88, ((t - 2.5) / 10) * 0.88);
+        const py = gyBase - val * (gyBase - gyTop);
+        if (t === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Garis penanda bulan aktif
+      const curX = gx0 + (m / 15) * (gx1 - gx0);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(curX, 240);
+      ctx.lineTo(curX, 312);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Legenda
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillStyle = "#f87171";
+      ctx.fillText("● Sel B Autoreaktif / Aktivitas Penyakit", 30, 245);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText("● Sel T CAR CD19", 235, 245);
+      ctx.fillStyle = "#34d399";
+      ctx.fillText("● Sel B Naif Sehat (Rekonstitusi)", 350, 245);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("Bln 0", gx0 - 10, 316);
+      ctx.fillText("Bln 4 (~112 hr)", gx0 + (4 / 15) * (gx1 - gx0) - 32, 316);
+      ctx.fillText("Bln 15 (Median)", gx1 - 68, 316);
+
+      requestAnimationFrame(drawImmuneSim);
+    }
+
+    updateClinicalUI();
+    drawImmuneSim();
+
+    // 3. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Sel imun apakah yang menjadi target utama terapi sel T CAR CD19 pada studi penyakit autoimun Müller et al. (2024)?",
+        options: [
+          "Sel B (penanda permukaan CD19) yang menghasilkan autoantibodi patogenik",
+          "Sel darah merah (eritrosit) pembawa oksigen",
+          "Sel keping darah (trombosit) pembeku darah"
+        ],
+        correct: 0,
+        okExp: "Benar. Reseptor CAR CD19 mengarahkan sel T untuk mengeliminasi sel B autoreaktif secara mendalam di darah dan jaringan.",
+        errExp: "Kurang tepat. Terapi sel T CAR CD19 menargetkan penanda CD19 pada sel B untuk membersihkan sel B autoreaktif pemicu penyakit autoimun."
+      },
+      {
+        q: "2. Berapa proporsi pasien dalam studi tersebut yang berhasil menghentikan seluruh obat imunosupresan pasca-infus CAR-T?",
+        options: [
+          "5 dari 15 pasien (33%)",
+          "10 dari 15 pasien (67%)",
+          "Seluruh 15 pasien (100%) berhenti total dari imunosupresan tanpa kambuh selama masa pemantauan"
+        ],
+        correct: 2,
+        okExp: "Benar. Seluruh 15 pasien (8 SLE, 3 IIM, 4 SSc) dapat menghentikan total imunosupresan dan kortikosteroid selama median pemantauan 15 bulan.",
+        errExp: "Kurang tepat. Seluruh 15 pasien (100%) berhasil mencapai status bebas obat imunosupresan selama masa pemantauan."
+      },
+      {
+        q: "3. Mengapa kembalinya populasi sel B baru (rata-rata sekitar hari ke-112) tidak memicu kekambuhan penyakit autoimun pada para pasien?",
+        options: [
+          "Karena sel B baru yang muncul dari sumsum tulang didominasi sel B naif yang sehat tanpa autoantibodi patogenik",
+          "Karena pasien tetap harus meminum kortikosteroid dosis maksimal setiap hari",
+          "Karena sel B baru tidak bisa berfungsi sama sekali untuk selamanya"
+        ],
+        correct: 0,
+        okExp: "Benar. Rekonstitusi sel B didominasi sel B naif baru yang sehat—menandakan terjadinya 'immune reset' tanpa memunculkan kembali autoantibodi lama.",
+        errExp: "Kurang tepat. Sel B yang kembali sekitar hari ke-112 adalah sel B naif yang sehat dari sumsum tulang, bukan sel B memori autoreaktif lama."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-title";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
