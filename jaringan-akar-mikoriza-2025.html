@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategi Gelombang Berjalan pada Jaringan Akar &amp; Mikoriza (Nature, 2025)</title>
+  <meta name="description" content="Penelitian Oyarte Galvez et al. (2025) di Nature mengungkap strategi gelombang berjalan (travelling wave) dan aliran nutrisi dua arah pada simbiosis akar tumbuhan dan fungi mikoriza." />
+  <meta name="category" content="Botani" />
+  <meta name="date" content="2026-12-09" />
+  <style>
+    :root {
+      --paper: #f7f3e8;
+      --sheet: #fffdf7;
+      --sheet-tint: #f0ead8;
+      --ink: #1e241b;
+      --muted: #565d4f;
+      --forest: #1f4529;
+      --forest-soft: #e6efe6;
+      --olive: #637338;
+      --pollen: #c99418;
+      --pollen-soft: #fbf3d9;
+      --rule: #cfc7b2;
+      --rule-strong: #9fa68f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(31, 69, 41, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    .topbar {
+      background: var(--sheet);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--pollen); }
+
+    .herbarium-id {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive);
+      font-weight: 700;
+    }
+
+    .page-grid {
+      max-width: 1080px;
+      margin: 1.6rem auto 0;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .page-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Daftar Isi Bernomor ala Monograf */
+    .toc-rail {
+      position: sticky;
+      top: 4.2rem;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.1rem;
+    }
+
+    @media (max-width: 860px) {
+      .toc-rail { position: static; }
+    }
+
+    .toc-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .toc-list a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.25rem 0.35rem;
+      border-left: 2px solid transparent;
+    }
+
+    .toc-list a:hover {
+      color: var(--forest);
+      border-left-color: var(--pollen);
+      background: var(--paper);
+    }
+
+    .toc-num {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: var(--olive);
+    }
+
+    .voucher-stamp {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .voucher-stamp strong {
+      display: block;
+      color: var(--forest);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Lembar Utama Monograf Herbarium */
+    .monograph-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sheet {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(207, 199, 178, 0.55);
+      pointer-events: none;
+    }
+
+    .sheet-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      .sheet { padding: 1.25rem; }
+    }
+
+    .folio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.62rem, 3.4vw, 2.22rem);
+      line-height: 1.22;
+      color: var(--forest);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .citation-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--pollen);
+      padding: 0.9rem 1rem;
+      font-size: 0.83rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box p { margin-bottom: 0.6rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #16331e; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.75rem 0.85rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-num {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pollen);
+    }
+
+    .sec-head h2 {
+      font-size: 1.38rem;
+      color: var(--forest);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .note-box {
+      background: var(--forest-soft);
+      border: 1px solid #bfd1bf;
+      padding: 1rem;
+      font-size: 0.89rem;
+    }
+
+    .note-box h3 {
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .method-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .method-ul li {
+      padding: 0.55rem 0.8rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--olive);
+    }
+
+    /* Interactive Part 1: Morfologi Jaringan Akar & Mikoriza */
+    .morph-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    @media (max-width: 740px) {
+      .morph-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.85rem;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .morph-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .morph-btn {
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      padding: 0.4rem 0.72rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .morph-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .morph-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+    }
+
+    .morph-tag {
+      display: inline-block;
+      background: var(--pollen-soft);
+      color: #7d5908;
+      border: 1px solid var(--pollen);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .morph-card h3 {
+      font-size: 1.12rem;
+      color: var(--forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .morph-card p {
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* Interactive Part 2: Travelling-Wave Canvas Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-wrap {
+      border: 1px solid var(--forest);
+      background: #142117;
+      overflow: hidden;
+    }
+
+    canvas#waveCanvas {
+      width: 100%;
+      height: 325px;
+      display: block;
+    }
+
+    .sim-panel {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-panel input[type="range"] {
+      width: 100%;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .btn-preset {
+      background: var(--sheet);
+      border: 1px solid var(--forest);
+      color: var(--forest);
+      padding: 0.48rem 0.6rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-preset.primary {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-cell {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 0.55rem 0.65rem;
+    }
+
+    .readout-cell span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .readout-cell strong {
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      color: var(--forest);
+    }
+
+    .taxon-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .taxon-table th, .taxon-table td {
+      text-align: left;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .taxon-table th {
+      background: var(--sheet-tint);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .box-botany {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    .box-botany h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .box-botany ul { padding-left: 1.1rem; }
+    .box-botany li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-meta { display: flex; align-items: center; gap: 0.55rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid var(--olive);
+      padding: 0.28rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      padding: 0.28rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--forest); color: var(--forest); }
+
+    .q-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.65rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      padding: 0.62rem 0.85rem;
+      font-size: 0.87rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); background: var(--forest-soft); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e1f2e6; border-color: #266c3a; color: #164424; font-weight: 700; }
+    .q-opt.wrong { background: #fae8e8; border-color: #b53a3a; color: #741f1f; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.83rem;
+    }
+
+    .q-exp.is-correct { background: #e1f2e6; color: #164424; border-left: 3px solid #266c3a; }
+    .q-exp.is-wrong { background: #fae8e8; color: #741f1f; border-left: 3px solid #b53a3a; }
+
+    footer {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <span class="herbarium-id">Monograf Herbarium Modern &bull; Botani</span>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="toc-rail" aria-label="Daftar Isi Monograf">
+      <div class="toc-title">Alur Monograf</div>
+      <ol class="toc-list">
+        <li><a href="#hero"><span class="toc-num">01</span> Identitas Riset</a></li>
+        <li><a href="#metode"><span class="toc-num">02</span> Latar &amp; Metode</a></li>
+        <li><a href="#interaktif"><span class="toc-num">03</span> Jaringan &amp; Simulasi</a></li>
+        <li><a href="#kesimpulan"><span class="toc-num">04</span> Kesimpulan &amp; Manfaat</a></li>
+        <li><a href="#kuis"><span class="toc-num">05</span> Kuis Pemahaman</a></li>
+      </ol>
+      <div class="voucher-stamp">
+        <strong>Rujukan Utama</strong>
+        <em>Nature</em>, Vol. 639, Issue 8053 (2025)<br />
+        Model: Akar <em>Daucus carota</em> &amp; <em>Rhizophagus irregularis</em>
+      </div>
+    </aside>
+
+    <main class="monograph-col">
+      <section class="sheet" id="hero">
+        <div class="sheet-inner">
+          <div class="folio-meta">
+            <span>Lembar 01 &bull; Ekofisiologi Akar &amp; Simbiosis Mikoriza</span>
+            <span>Nature (2025)</span>
+          </div>
+          <h1 class="hero-title">Strategi Gelombang Berjalan pada Jaringan Pertukaran Nutrisi Akar Tumbuhan dan Mikoriza</h1>
+          <p class="hero-sub">Perekaman robotik pertumbuhan jaringan fungi mikoriza arbuskula bersama akar tumbuhan membuktikan bahwa perluasan hifa membentuk gelombang berjalan (<em>travelling wave</em>) yang menyeimbangkan pencarian fosfor dan biaya karbon.</p>
+
+          <div class="citation-box">
+            <p id="citation-text">Oyarte Galvez, L., Bisot, C., Bourrianne, P., Cargill, R., Klein, M., van Son, M., van Krugten, J., Caldas, V., Clerc, T., Lin, K.-K., Kahane, F., van Staalduine, S., Stewart, J.D., Terry, V., Turcu, B., van Dusschoten, S., Sheldrake, M., van der Heijden, M.G.A., Shimizu, T.S. &amp; Kiers, E.T. (2025) 'A travelling-wave strategy for plant–fungal trade', Nature, 639(8053), pp. 172–180. https://doi.org/10.1038/s41586-025-08614-x</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-val">Gelombang</span>
+              <span class="kpi-lbl">Pola ekspansi <em>travelling wave</em></span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">2 Arah</span>
+              <span class="kpi-lbl">Aliran karbon &amp; fosfor dalam hifa</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">BAS</span>
+              <span class="kpi-lbl">Struktur bercabang penyerap fosfor</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">Anastomosis</span>
+              <span class="kpi-lbl">Simpul hifa efisiensi transportasi</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="metode">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Latar Belakang &amp; Metode Penelitian</h2>
+          </div>
+          <div class="method-grid">
+            <div>
+              <p>Sebagian besar tumbuhan darat bergantung pada fungi mikoriza arbuskula di sekitar perakarannya untuk menyerap fosfor dari tanah, lalu membayarnya dengan karbon hasil fotosintesis. Tantangannya adalah bagaimana jaringan mikroskopis tanpa pusat kendali ini meluas mencari fosfor tanpa menguras pasokan karbon dari akar tumbuhan.</p>
+              <ul class="method-ul">
+                <li><strong>Subjek Simbiosis:</strong> Kultur organ akar tumbuhan (<em>Daucus carota</em>) yang bersimbiosis dengan fungi mikoriza <em>Rhizophagus irregularis</em> pada cawan dua kompartemen.</li>
+                <li><strong>Robot Pencitraan Otomatis:</strong> Sistem mikroskop robotik memotret ribuan bidang pandang secara berkala untuk memetakan pertumbuhan ujung hifa, percabangan, dan fusi hifa (<em>anastomosis</em>).</li>
+                <li><strong>Pelacakan Aliran Internal:</strong> Video mikroskopi berkecepatan tinggi merekam pergerakan aliran sitoplasma dua arah di dalam satu filamen hifa tunggal.</li>
+              </ul>
+            </div>
+            <aside class="note-box">
+              <h3>Mengapa Pola Gelombang Berjalan Efisien?</h3>
+              <p>Jika seluruh area tanah diisi hifa secara rapat terus-menerus, biaya karbon yang harus dibayar akar tumbuhan akan terlalu tinggi.</p>
+              <p style="margin-top:0.55rem;">Dengan pola <strong>gelombang berjalan</strong>, kepadatan cabang penyerap hanya memuncak di garis depan yang baru menemukan fosfor, sedangkan zona di belakangnya disederhanakan menjadi jalur tulang punggung (<em>backbone</em>) bersimpul untuk transportasi jarak jauh.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="interaktif">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Anatomi Jaringan Akar–Mikoriza &amp; Simulator Gelombang Berjalan</h2>
+          </div>
+
+          <div class="morph-grid">
+            <div class="svg-frame">
+              <svg viewBox="0 0 430 245" role="img" aria-label="Ilustrasi penampang akar tumbuhan dan arsitektur jaringan hifa mikoriza">
+                <rect x="0" y="0" width="430" height="245" fill="#f7f3e8" />
+                <text x="14" y="22" fill="#1f4529" font-size="11" font-family="Georgia, serif" font-weight="bold">PLATE I — ARSITEKTUR SIMBIOSIS AKAR &amp; MIKORIZA</text>
+
+                <!-- Akar Tumbuhan Inang (Kiri) -->
+                <path d="M 24 52 Q 62 120 46 218 L 88 218 Q 102 125 68 52 Z" fill="#637338" stroke="#1f4529" stroke-width="2" />
+                <!-- Arbuskula di dalam korteks akar -->
+                <circle cx="64" cy="112" r="10" fill="#c99418" opacity="0.85" />
+                <circle cx="68" cy="158" r="10" fill="#c99418" opacity="0.85" />
+
+                <!-- Jalur Backbone + Anastomosis (Tengah) -->
+                <path d="M 74 112 Q 150 96 240 108" fill="none" stroke="#1f4529" stroke-width="3" />
+                <path d="M 78 158 Q 155 172 244 152" fill="none" stroke="#1f4529" stroke-width="3" />
+                <!-- Simpul Anastomosis penghubung antar hifa -->
+                <path d="M 145 103 Q 168 134 154 164" fill="none" stroke="#637338" stroke-width="2.2" stroke-dasharray="4 2" />
+                <path d="M 210 106 Q 198 132 214 158" fill="none" stroke="#637338" stroke-width="2.2" stroke-dasharray="4 2" />
+
+                <!-- Zona Garis Depan: Runner Hyphae & BAS (Kanan) -->
+                <path d="M 240 108 L 315 80 M 240 108 L 325 112 M 244 152 L 320 144 M 244 152 L 312 186" fill="none" stroke="#c99418" stroke-width="2.2" />
+                <!-- Percabangan halus BAS -->
+                <path d="M 315 80 L 348 64 M 315 80 L 354 84 M 325 112 L 364 102 M 325 112 L 360 124 M 320 144 L 362 138 M 320 144 L 356 158 M 312 186 L 348 176 M 312 186 L 346 198" fill="none" stroke="#c99418" stroke-width="1.5" />
+
+                <!-- Zona Label Bawah -->
+                <text x="26" y="234" fill="#1f4529" font-size="9.5" font-weight="bold">1. Akar Inang</text>
+                <text x="128" y="234" fill="#1f4529" font-size="9.5" font-weight="bold">2. Backbone &amp; Simpul</text>
+                <text x="275" y="234" fill="#8b650c" font-size="9.5" font-weight="bold">3. Gelombang Depan (BAS)</text>
+              </svg>
+            </div>
+
+            <div>
+              <div class="morph-tabs">
+                <button class="morph-btn active" type="button" data-part="root">1. Akar &amp; Arbuskula</button>
+                <button class="morph-btn" type="button" data-part="backbone">2. Backbone &amp; Anastomosis</button>
+                <button class="morph-btn" type="button" data-part="bas">3. Ujung Penjelajah (BAS)</button>
+              </div>
+              <div class="morph-card">
+                <span class="morph-tag" id="m-tag">Zona 1 &bull; Titik Pertukaran</span>
+                <h3 id="m-title">Akar Inang &amp; Arbuskula</h3>
+                <p id="m-desc">Di dalam sel korteks akar, hifa membentuk struktur bercabang mikroskopis bernama arbuskula. Di sinilah tumbuhan menyerahkan gula/lipid (karbon) hasil fotosintesis dan menerima fosfat dari jaringan mikoriza.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:0.85rem;">
+            <h3 class="serif" style="color:var(--forest); font-size:1.15rem; margin-bottom:0.2rem;">Simulasi Gelombang Berjalan (<em>Travelling Wave</em>) &amp; Aliran Nutrisi Dua Arah</h3>
+            <p style="font-size:0.86rem; color:var(--muted);">Atur pasokan karbon dari akar tumbuhan dan ketersediaan fosfor di media untuk mengamati kecepatan gerak gelombang hifa, kepadatan cabang penyerap, serta aliran dua arah karbon (kuning) dan fosfor (biru-hijau).</p>
+          </div>
+
+          <div class="sim-grid">
+            <div class="canvas-wrap">
+              <canvas id="waveCanvas" width="560" height="325"></canvas>
+            </div>
+            <div class="sim-panel">
+              <div>
+                <label class="ctrl-label" for="carbonSlider">
+                  <span>Pasokan Karbon Akar (Fotosintesis)</span>
+                  <span id="carbonVal">80%</span>
+                </label>
+                <input type="range" id="carbonSlider" min="20" max="100" step="10" value="80" />
+              </div>
+
+              <div>
+                <label class="ctrl-label" for="phosSlider">
+                  <span>Ketersediaan Fosfor Media</span>
+                  <span id="phosVal">70%</span>
+                </label>
+                <input type="range" id="phosSlider" min="10" max="100" step="10" value="70" />
+              </div>
+
+              <div class="btn-row">
+                <button class="btn-preset primary" id="btnToggleWave" type="button">Jeda Gelombang</button>
+                <button class="btn-preset" id="btnResetWave" type="button">Ulangi Ekspansi</button>
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout-cell">
+                  <span>Kecepatan Gelombang</span>
+                  <strong id="outSpeed">Cepat</strong>
+                </div>
+                <div class="readout-cell">
+                  <span>Efisiensi Karbon/Fosfor</span>
+                  <strong id="outEff">Optimal</strong>
+                </div>
+              </div>
+
+              <p id="simCaption" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Pasokan karbon tinggi mendorong gelombang hifa melaju cepat sambil menjaga kepadatan jalur belakang tetap efisien melalui anastomosis.</p>
+            </div>
+          </div>
+
+          <table class="taxon-table">
+            <thead>
+              <tr>
+                <th>Zona Jaringan</th>
+                <th>Ciri Struktural</th>
+                <th>Fungsi Utama (Oyarte Galvez et al., 2025)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Garis Depan Gelombang</strong></td>
+                <td>Kepadatan ujung hifa dan cabang BAS memuncak</td>
+                <td>Menjelajah media baru dan menyerap fosfor secara intensif</td>
+              </tr>
+              <tr>
+                <td><strong>Zona Belakang (Backbone)</strong></td>
+                <td>Kepadatan stabil dengan simpul fusi (anastomosis)</td>
+                <td>Menekan biaya karbon sambil memperlancar transportasi jarak jauh</td>
+              </tr>
+              <tr>
+                <td><strong>Aliran Internal Hifa</strong></td>
+                <td>Aliran sitoplasma dua arah dalam satu filamen</td>
+                <td>Mengirim karbon ke depan dan membawa fosfor kembali ke akar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet" id="kesimpulan">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+          </div>
+          <div class="two-col">
+            <div class="box-botany">
+              <h3>Kesimpulan Penelitian</h3>
+              <p>Jaringan simbiosis akar tumbuhan dan fungi mikoriza arbuskula tumbuh mengikuti strategi gelombang berjalan yang mengatur dirinya sendiri. Mekanisme ini menyeimbangkan kebutuhan eksplorasi fosfor di ujung jaringan dengan efisiensi biaya karbon di jalur transportasi utama.</p>
+            </div>
+            <div class="box-botany">
+              <h3>Manfaat Praktis</h3>
+              <ul>
+                <li><strong>Pertanian Hemat Fosfat:</strong> Membantu optimalisasi aplikasi mikoriza untuk meningkatkan penyerapan fosfor tanah tanpa pemupukan berlebih.</li>
+                <li><strong>Model Karbon Tanah:</strong> Memperbaiki penghitungan aliran karbon dari fotosintesis tumbuhan ke jaringan bawah tanah.</li>
+                <li><strong>Bio-inspirasi Jaringan:</strong> Menjadi acuan sistem distribusi sumber daya terdesentralisasi yang hemat energi.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="kuis">
+        <div class="sheet-inner">
+          <div class="quiz-head">
+            <div style="display:flex; align-items:baseline; gap:0.65rem;">
+              <span class="sec-num">05</span>
+              <h2 class="serif" style="color:var(--forest); font-size:1.38rem;">Kuis Singkat Pemahaman</h2>
+            </div>
+            <div class="quiz-meta">
+              <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+              <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </section>
+
+      <footer>
+        BioSci Brief &bull; Monograf Herbarium Modern &bull; Sumber: Oyarte Galvez et al., Nature (2025)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Interaksi Morfologi Jaringan Akar & Mikoriza
+    const MORPH_INFO = {
+      root: {
+        tag: "Zona 1 • Titik Pertukaran",
+        title: "Akar Inang & Arbuskula",
+        desc: "Di dalam sel korteks akar, hifa membentuk struktur bercabang mikroskopis bernama arbuskula. Di sinilah tumbuhan menyerahkan gula/lipid (karbon) hasil fotosintesis dan menerima fosfat dari jaringan mikoriza."
+      },
+      backbone: {
+        tag: "Zona 2 • Jalur Transportasi",
+        title: "Hifa Tulang Punggung & Anastomosis",
+        desc: "Di belakang garis depan gelombang, hifa saling menyatu (anastomosis) membentuk jaringan bersimpul dengan kepadatan stabil. Struktur ini menekan biaya karbon sekaligus mempercepat arus pengiriman nutrisi ke akar."
+      },
+      bas: {
+        tag: "Zona 3 • Garis Depan Gelombang",
+        title: "Ujung Penjelajah & Struktur Penyerap (BAS)",
+        desc: "Bagian terdepan gelombang berjalan berisi ujung hifa penjelajah dan percabangan halus BAS (branched absorbing structures) yang memaksimalkan luas permukaan penyerapan fosfor dari media."
+      }
+    };
+
+    const morphBtns = document.querySelectorAll(".morph-btn");
+    const mTag = document.getElementById("m-tag");
+    const mTitle = document.getElementById("m-title");
+    const mDesc = document.getElementById("m-desc");
+
+    morphBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        morphBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const data = MORPH_INFO[btn.dataset.part];
+        mTag.textContent = data.tag;
+        mTitle.textContent = data.title;
+        mDesc.textContent = data.desc;
+      });
+    });
+
+    // 3. Simulasi Canvas Gelombang Berjalan (Travelling Wave) & Aliran Dua Arah
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    const carbonSlider = document.getElementById("carbonSlider");
+    const phosSlider = document.getElementById("phosSlider");
+    const carbonVal = document.getElementById("carbonVal");
+    const phosVal = document.getElementById("phosVal");
+    const outSpeed = document.getElementById("outSpeed");
+    const outEff = document.getElementById("outEff");
+    const simCaption = document.getElementById("simCaption");
+    const btnToggleWave = document.getElementById("btnToggleWave");
+    const btnResetWave = document.getElementById("btnResetWave");
+
+    let waveX = 155;
+    let running = true;
+    let tick = 0;
+
+    // 4 jalur hifa utama dari akar (x=64) ke kanan
+    const lanesY = [92, 140, 188, 236];
+
+    // Partikel aliran dua arah: karbon (ke kanan) dan fosfor (ke kiri)
+    const flows = [];
+    for (let i = 0; i < 28; i++) {
+      flows.push({
+        lane: i % 4,
+        dir: i % 2 === 0 ? 1 : -1, // 1 = karbon dari akar, -1 = fosfor ke akar
+        pos: Math.random()
+      });
+    }
+
+    function updateMeta() {
+      const c = Number(carbonSlider.value);
+      const p = Number(phosSlider.value);
+      carbonVal.textContent = c + "%";
+      phosVal.textContent = p + "%";
+
+      if (c >= 70) outSpeed.textContent = "Cepat";
+      else if (c >= 40) outSpeed.textContent = "Sedang";
+      else outSpeed.textContent = "Lambat";
+
+      if (c >= 50 && p >= 50) {
+        outEff.textContent = "Optimal";
+        simCaption.textContent = "Pasokan karbon tinggi dan fosfor cukup: gelombang berjalan melaju stabil dengan aliran karbon–fosfor dua arah yang seimbang.";
+      } else if (p < 40) {
+        outEff.textContent = "Eksplorasi Tinggi";
+        simCaption.textContent = "Fosfor media rendah: jaringan tetap memperluas ujung penjelajah (BAS) untuk mencari kantong fosfor baru.";
+      } else {
+        outEff.textContent = "Hemat Karbon";
+        simCaption.textContent = "Pasokan karbon akar terbatas: laju ekspansi gelombang melambat agar biaya pemeliharaan jaringan tetap terkendali.";
+      }
+    }
+
+    carbonSlider.addEventListener("input", updateMeta);
+    phosSlider.addEventListener("input", updateMeta);
+
+    btnToggleWave.addEventListener("click", function () {
+      running = !running;
+      btnToggleWave.textContent = running ? "Jeda Gelombang" : "Lanjutkan";
+    });
+
+    btnResetWave.addEventListener("click", function () {
+      waveX = 145;
+    });
+
+    function drawWaveSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const c = Number(carbonSlider.value) / 100;
+      const p = Number(phosSlider.value) / 100;
+
+      if (running) {
+        tick += 0.05;
+        waveX += 0.35 + c * 0.75;
+        if (waveX > w - 48) waveX = 145;
+      }
+
+      // Latar gelap botani tanah
+      ctx.fillStyle = "#142117";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(247, 243, 232, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 28) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Zona Kompartemen Akar (Kiri)
+      ctx.fillStyle = "#2b4d31";
+      ctx.fillRect(0, 48, 68, h - 84);
+      ctx.strokeStyle = "#86a873";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(68, 48);
+      ctx.lineTo(68, h - 36);
+      ctx.stroke();
+
+      // Pita Garis Depan Gelombang Berjalan (travelling wave density peak)
+      const waveGrad = ctx.createLinearGradient(waveX - 55, 0, waveX + 20, 0);
+      waveGrad.addColorStop(0, "rgba(201, 148, 24, 0)");
+      waveGrad.addColorStop(0.65, "rgba(201, 148, 24, 0.24)");
+      waveGrad.addColorStop(1, "rgba(201, 148, 24, 0)");
+      ctx.fillStyle = waveGrad;
+      ctx.fillRect(waveX - 55, 50, 75, h - 88);
+
+      // Gambar hifa tulang punggung (backbone) dari akar hingga waveX
+      lanesY.forEach(function (ly, idx) {
+        ctx.strokeStyle = "#a3b899";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(68, ly);
+        ctx.lineTo(waveX, ly + Math.sin(idx * 2 + waveX * 0.015) * 4);
+        ctx.stroke();
+
+        // Percabangan BAS padat di garis depan gelombang
+        const tipX = waveX;
+        const tipY = ly + Math.sin(idx * 2 + waveX * 0.015) * 4;
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 1.5;
+        for (let b = -2; b <= 2; b++) {
+          ctx.beginPath();
+          ctx.moveTo(tipX - 18, tipY);
+          ctx.lineTo(tipX + 12, tipY + b * 9);
+          ctx.stroke();
+        }
+      });
+
+      // Simpul Anastomosis (penghubung vertikal antar-jalur di belakang gelombang)
+      ctx.strokeStyle = "rgba(134, 168, 115, 0.6)";
+      ctx.lineWidth = 1.6;
+      for (let ax = 120; ax < waveX - 36; ax += 66) {
+        const laneIdx = Math.floor(ax / 66) % 3;
+        ctx.beginPath();
+        ctx.moveTo(ax, lanesY[laneIdx]);
+        ctx.lineTo(ax + 14, lanesY[laneIdx + 1]);
+        ctx.stroke();
+      }
+
+      // Animasi aliran dua arah di dalam hifa (Karbon kuning -> kanan, Fosfor cyan/hijau -> kiri)
+      const span = Math.max(40, waveX - 72);
+      flows.forEach(function (f) {
+        if (running) {
+          const spd = f.dir === 1 ? (0.004 + c * 0.008) : (0.004 + p * 0.008);
+          f.pos += f.dir * spd;
+          if (f.pos > 1) f.pos = 0;
+          if (f.pos < 0) f.pos = 1;
+        }
+        const fx = 72 + f.pos * span;
+        const fy = lanesY[f.lane] + (f.dir === 1 ? -4 : 4);
+        ctx.fillStyle = f.dir === 1 ? "#facc15" : "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(fx, fy, 3.1, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Grafik mini kurva kepadatan gelombang di bagian bawah kanan
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.7)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let gx = 70; gx < w - 16; gx += 4) {
+        let dens = 0;
+        if (gx < waveX) {
+          const distFromFront = waveX - gx;
+          dens = 8 + 20 * Math.exp(-Math.pow(distFromFront - 12, 2) / 520);
+        }
+        const gy = h - 38 - dens;
+        if (gx === 70) ctx.moveTo(gx, gy);
+        else ctx.lineTo(gx, gy);
+      }
+      ctx.stroke();
+
+      // Label kanvas
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("SIMULASI TRAVELLING WAVE JARINGAN AKAR–MIKORIZA", 14, 24);
+
+      ctx.fillStyle = "#facc15";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("● Karbon dari Akar (→)", 14, 41);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText("● Fosfor ke Akar (←)", 160, 41);
+      ctx.fillStyle = "#d9f99d";
+      ctx.fillText("AKAR", 16, 170);
+
+      ctx.fillStyle = "rgba(247, 243, 232, 0.8)";
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillText("Kurva Kepadatan Hifa: Puncak di Garis Depan Gelombang, Stabil di Zona Backbone", 74, h - 12);
+
+      requestAnimationFrame(drawWaveSim);
+    }
+
+    updateMeta();
+    drawWaveSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Pola pertumbuhan apa yang ditemukan Oyarte Galvez et al. (2025) saat jaringan fungi mikoriza arbuskula memperluas wilayahnya mencari fosfor?",
+        options: [
+          "Gelombang berjalan (travelling wave) dengan puncak kepadatan hifa di garis depan dan jalur tulang punggung stabil di belakangnya",
+          "Pertumbuhan seragam padat di seluruh permukaan tanah tanpa menyisakan ruang kosong",
+          "Pertumbuhan acak satu garis lurus tanpa percabangan sama sekali"
+        ],
+        correct: 0,
+        okExp: "Benar. Strategi gelombang berjalan memusatkan percabangan penyerap di garis depan sekaligus menjaga kepadatan zona belakang tetap efisien melalui jalur tulang punggung.",
+        errExp: "Kurang tepat. Studi ini mengungkap strategi gelombang berjalan (travelling wave) yang menyeimbangkan eksplorasi garis depan dan efisiensi biaya karbon."
+      },
+      {
+        q: "2. Apa fungsi pembentukan simpul fusi antar-hifa (anastomosis) pada zona di belakang garis depan gelombang?",
+        options: [
+          "Menghentikan seluruh aliran nutrisi dari tanah menuju akar",
+          "Membentuk jalur transportasi tulang punggung yang efisien tanpa meningkatkan biaya karbon secara berlebihan",
+          "Mengubah hifa mikoriza menjadi daun hijau untuk fotosintesis"
+        ],
+        correct: 1,
+        okExp: "Benar. Anastomosis menghubungkan hifa menjadi jaringan tulang punggung bersimpul yang mendukung transportasi nutrisi jarak jauh secara hemat karbon.",
+        errExp: "Kurang tepat. Anastomosis menciptakan jaringan jalur tulang punggung yang efisien untuk menyalurkan karbon dan fosfor."
+      },
+      {
+        q: "3. Bagaimana arah aliran nutrisi di dalam satu filamen hifa mikoriza berdasarkan rekaman mikroskop video dalam penelitian tersebut?",
+        options: [
+          "Hanya mengalir satu arah dari akar keluar menuju tanah",
+          "Mengalir dua arah secara bersamaan: karbon dari akar menuju ujung pertumbuhan dan fosfor kembali ke akar",
+          "Tidak ada aliran cairan sama sekali di dalam hifa"
+        ],
+        correct: 1,
+        okExp: "Benar. Pengamatan video resolusi tinggi menunjukkan aliran sitoplasma dua arah di dalam hifa tunggal untuk menukar karbon dan fosfor.",
+        errExp: "Kurang tepat. Aliran sitoplasma di dalam hifa mikoriza berlangsung dua arah untuk mengangkut karbon ke ujung hifa dan fosfor menuju akar inang."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
